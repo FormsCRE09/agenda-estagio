@@ -761,6 +761,7 @@ async function carregarServicos(){
     const r=await api("listarServicos");
     if(!r.ok)throw new Error(r.erro);
     serviceGrid.innerHTML="";
+    if(!r.servicos.length) serviceGrid.textContent="Nenhum serviço disponível para novos agendamentos no momento.";
     r.servicos.forEach(x=>{
       SERVICOS[x.codigo]=x.nome;
       CATALOGO_SERVICOS[x.codigo]=x;
